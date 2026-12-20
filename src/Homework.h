@@ -8,13 +8,19 @@
 #pragma once
 #include  "Assessment.h"
 #include<string>
+#include<stedexcept>
 class Homework : public Assessment {
 private:
 	double maxScore;
 public:
 	Homework(const std::string& name, double weight, double maxScore);
-	double getMaxScore()const;
-	double contribution(double score)const;
+	: Assessment(name, weight), maxScore(maxScore) {
+		if (maxScore <= 0) {
+			throw std::invalid_argument("Homework max score must be greater than 0.");
+		}
+	}
+	double getMaxScore()const override;
+	double contribution(double score)const override;
 
 
 
