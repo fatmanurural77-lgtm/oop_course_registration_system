@@ -1,4 +1,5 @@
 #pragma once
+#include "Assessment.h"
 #include<string>
 class Exam : public Assessment {
 private :
@@ -7,11 +8,11 @@ public:
 	Exam(const std::string& name, double weight, double minScore);
 
 	double getMaxScore() override;
-	double contribution(double score) overrride;
-	bool isPassing(double score) overrride;
+	double contribution(double score) override;
+	bool isPassing(double score) override;
 
 
-
+	
 
 
 
