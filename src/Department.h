@@ -1,5 +1,5 @@
 /*
- * Dosya   : Enrollment.h
+ * Dosya   : Department.h
  * Yazar   : Esma Eylul Kayikci
  * Tarih   : 20.12.2026
  * Açıklama: Bolumdeki kullanicilari ve dersleri tutan Department sinifinin
@@ -13,8 +13,6 @@
 #include <vector>
 #include <string>
 
-using namespace std;
-
 class User;
 class Course;
 class Student;
@@ -22,15 +20,15 @@ class Student;
 class Department
 {
 	private:
-		string name;
-		vector<User*> users;
-		vector<Course*> courses;
+		std::string name;
+		std::vector<User*> users;
+		std::vector<Course*> courses;
 
 	public:
-		User* login(const string& user, const string& pass);
+		User* login(const std::string& user, const std::string& pass);
 		Course* findCourse(int courseID);
 		void enroll(Student* s, int courseID);
 		int totalCredits(int studentID);
 };
 
-#endif DEPARTMENT_H
+#endif // DEPARTMENT_H
