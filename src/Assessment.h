@@ -10,15 +10,15 @@
 #include <string>
 using namespace std;
 
-class Asessment  {
+class Assessment  {
 private:
 	string name;
 	double weight;
 public:
-	Asessment (const string& name,double weight)
+	Assessment (const string& name,double weight)
 		:name(name),weight(weight){ }
 	
-		virtual ~Asessment()= default;
+		virtual ~Assessment()= default;
 
 	double getWeight() const { return weight; }
 	virtual double getMaxScore() = 0;
