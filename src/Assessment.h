@@ -8,24 +8,24 @@
 #pragma once
 #include <stdio.h>
 #include <string>
-using namespace std;
+
 
 class Assessment  {
 private:
-	string name;
+	std::string name;
 	double weight;
 public:
-	Assessment (const string& name,double weight)
+	Assessment (const std::string& name,double weight)
 		:name(name),weight(weight){ }
 	
 		virtual ~Assessment()= default;
-
-	double getWeight() const { return weight; }
-	virtual double getMaxScore() = 0;
-	virtual void validateScore(double score);
-	virtual double contribution(double score) = 0;
-	virtual bool isPassing( double score);
-
+		const std::string& getName()const;
+		double getWeight() const;
+	virtual double getMaxScore() const = 0;
+	virtual void validateScore(double score) const = 0;
+	virtual double contribution(double score) const = 0;
+	virtual bool isPassing( double score) const;
+	
 
 
 
