@@ -25,6 +25,15 @@ private:
 	std::string letterGrade;
 
 public:
+	Enrollment(Student* s);
+	~Enrollment();
+
+	Student* getStudent() const;
+	const std::vector<double>& getScores() const;
+	double getAverage() const;
+	const std::string& getLetterGrade() const;
+
+	void initScores(int count);
 	void setScore(int index, double score);
 	double calculateAverage(const std::vector<Assessment*>& assessments);
 	void setLetterGrade(const std::string& g);

@@ -25,6 +25,18 @@ class Department
 		std::vector<Course*> courses;
 
 	public:
+		Department(const std::string& name);
+		~Department();
+
+		Department(const Department&) = delete;
+		Department& operator=(const Department&) = delete;
+
+		const std::string& getName() const;
+		const std::vector<Course*>& getCourses() const;
+
+		void addUser(User* u);
+		void addCourse(Course* c);
+
 		User* login(const std::string& user, const std::string& pass);
 		Course* findCourse(int courseID);
 		void enroll(Student* s, int courseID);
