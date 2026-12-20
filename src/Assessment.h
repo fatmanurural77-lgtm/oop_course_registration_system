@@ -14,7 +14,7 @@ private:
 	std::string name;
 	double weight;
 public:
-	Assessment(const std::string& name, double weight);s
+	Assessment(const std::string& name, double weight);
 	
 		virtual ~Assessment()= default;
 		const std::string& getName()const;
