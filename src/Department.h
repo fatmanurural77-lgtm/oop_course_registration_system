@@ -40,7 +40,7 @@ class Department
 		User* login(const std::string& user, const std::string& pass);
 		Course* findCourse(int courseID);
 		void enroll(Student* s, int courseID);
-		int totalCredits(int studentID);
+		int totalCredits(int studentID) const;
 };
 
 #endif // DEPARTMENT_H
