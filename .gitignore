@@ -81,5 +81,6 @@ x86/
 *.ilk
 *.user
 *.suo
+.vs/
 out/
 build/
