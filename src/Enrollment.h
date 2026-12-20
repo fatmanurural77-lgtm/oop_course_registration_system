@@ -26,7 +26,6 @@ private:
 
 public:
 	Enrollment(Student* s);
-	~Enrollment();
 
 	Student* getStudent() const;
 	const std::vector<double>& getScores() const;
