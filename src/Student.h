@@ -24,7 +24,7 @@ class Student:public User
 
     public:
     Student(int id, const std::string& n, const std::string& un, const std::string& pw, int mc);
-    int getmaxCredits()const;
+    int getMaxCredits()const;
     std::string getRole() const override;
     void showMenu(Department& dept) override;
     void printProperties() const override;
