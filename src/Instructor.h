@@ -18,14 +18,14 @@ class Instructor:public User
 private:
     std::string title;
 public:
-    Instructor();
+    
     Instructor(int id, const std::string& n, const std::string& un, const std::string& pw, const std::string& t);//default constructor gerekli mi bilmiyorum
     const std::string& getTitle() const;
-    std::string getRole();
-    void showMenu(Department& dept);
-    void printProporties();
+    std::string getRole() const override;
+    void showMenu(Department& dept) override;
+    void printProperties() const override;
 
-    ~Instructor();
+    ~Instructor() override = default;
 };
 
 #endif

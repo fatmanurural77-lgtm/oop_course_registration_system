@@ -23,11 +23,11 @@ class Student:public User
     int maxCredits;
 
     public:
-    Student();
     Student(int id, const std::string& n, const std::string& un, const std::string& pw, int mc);
+    int getmaxCredits()const;
     std::string getRole() const override;
     void showMenu(Department& dept) override;
-    void printProporties() const override;
+    void printProperties() const override;
     ~Student() override=default;
 
 };

@@ -10,7 +10,7 @@
 
 #ifndef USER_H
 #define USER_H
-//dilara bas
+
 #include<string>
 class Department;
 class User
@@ -21,13 +21,14 @@ private:
  std::string username;
  std::string password;
 public:
-    User();
-    User(int id, std::string n, std::string un, std::string pw);
+    
+    User(int id,const std::string& n,const std::string& un,const std::string& pw);
+    const std::string& getName()const;
     int getID()const;
-    virtual bool checkAccount(std::string un,std::string pw);
-    virtual std::string getRole() const = 0;//burayı anlamadım
+    bool checkAccount(const std::string& un,const std::string& pw)const;
+    virtual std::string getRole() const = 0;
     virtual void showMenu(Department& dept)=0;
-    virtual void printProporties() const=0;
+    virtual void printProperties() const=0;
 
 
     virtual ~User()= default;
