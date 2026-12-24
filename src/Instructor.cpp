@@ -1,3 +1,11 @@
+/*
+ * Dosya   : Instructor.cpp
+ * Yazar   : Dilara Bas
+ * Tarih   : 20.12.2026
+ * Açıklama: User sınıfından türeyen Student sınıfının tanımı.
+-           Öğrencinin maksimum kredi sınırını tutar ve öğrenciye
+-           özgü rol, menü ve bilgi yazdırma metotlarını sağlar.
+ */
 #include <iostream>
 #include "Instructor.h"
 
@@ -11,7 +19,7 @@ using namespace std;
         return "Instructor";
     }
     void Instructor::showMenu(Department& dept) {
-        int choice;
+        int choice=0;
         while (choice!=8)
         {
 

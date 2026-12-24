@@ -5,10 +5,7 @@ using namespace std;
 
     Student::Student(int id, const std::string& n, const std::string& un, const std::string& pw, int mc):
     User(id,n,un,pw),maxCredits(mc){
-        if (mc>=34)
-        {
-            maxCredits=34;
-        }else if (mc <= 0)
+        if (mc <= 0)
         {
             throw std::invalid_argument("Max credits must be greater than 0.");
         }
@@ -23,7 +20,7 @@ using namespace std;
         return "Student";
     }
     void Student::showMenu(Department& dept){
-        int choice;
+        int choice=0;
         while (choice != 5)
         {
 
@@ -36,7 +33,7 @@ using namespace std;
         cout<<"your choice: "<<endl; 
 
         cin>>choice;
-        
+
         switch (choice)
         {
         case 1:
