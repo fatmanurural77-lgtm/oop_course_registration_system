@@ -15,11 +15,10 @@ Homework::Homework(const std::string& name, double weight, double maxScore)
     }
 }
 
-double Homework::getMaxScore() {
+double Homework::getMaxScore() const {
     return maxScore;
 }
 
-double Homework::contribution(double score) {
-    validateScore(score);
+double Homework::contribution(double score) const {
 	return getWeight() * (score / maxScore);
 }

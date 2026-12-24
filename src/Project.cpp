@@ -20,6 +20,5 @@ double Project::getMaxScore() const {
 }
 
 double Project::contribution(double score) const {
-    validateScore(score);
-    return score * getWeight();
+	return getWeight() * score / 100.0;
 }
