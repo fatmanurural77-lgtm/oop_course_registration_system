@@ -4,7 +4,7 @@
  * Tarih    : 20.12.2026
  * Açıklama : Assessment sınıfından türeyen proje değerlendirme sınıfı.
  *            Bonus puan limitini tutar; maksimum puan ve nota katkı
- *            metotlarını uygular.
+ *           metotlarını uygular.
  */
  
 #pragma once
