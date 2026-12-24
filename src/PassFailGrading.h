@@ -3,7 +3,7 @@
 * Yazar    : Ece Tosun
 * Tarih    : 20.12.2026
 * Açıklama : GradingPolicy sınıfından türeyen geçti/kaldı notlandırma politikası.
-*           Ortalama ve geçme durumuna göre sonuç bilgisini (PASS/FAIL) döndürür.
+*           Ortalama ve geçme durumuna göre sonuç bilgisini (YT/YZ) döndürür.
 */
 
 #pragma once
