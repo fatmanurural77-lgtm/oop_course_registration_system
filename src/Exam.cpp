@@ -20,11 +20,9 @@ double Exam::getMaxScore() const {
 }
 
 double Exam::contribution(double score) const {
-    validateScore(score);
-    return score * getWeight();
+	return getWeight() * score / 100.0;
 }
 
 bool Exam::isPassing(double score) const {
-    validateScore(score);
     return score >= minScore;
 }
