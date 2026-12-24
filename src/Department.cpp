@@ -48,30 +48,24 @@ void Department::addCourse(Course* course)
 
 User* Department::login(const std::string& user, const std::string& pass)
 {
-	// Iterates through registered users and returns the matching account, or nullptr.
+	// Returns the user whose username and password match; throws if none does.
 	for (User* u : users) {
-		if (u != nullptr) {
-			if (u->checkAccount(user, pass)) {
-				return u;
-			}
+		if (u != nullptr && u->checkAccount(user, pass) {
+			return u;
 		}
 	}
-	std::cout << "Invalid username or password." << std::endl;
-	return throw std::out_of_range("Course not found (ID:" + std::to_string(courseID) + ").");
+	throw std::out_of_range("Invalid username or password.");
 }
 
 Course* Department::findCourse(int courseID)
 {
-	// Finds a course by ID; returns nullptr if no matching course exists.
+	// Returns the course with the given ID; throws if no such course exists.
 	for (Course* c : courses) {
-		if (c != nullptr) {
-			if (c->getID() == courseID) {
-				return c;
-			}
+		if (c != nullptr && c->getID() == courseID) {
+			return c;
 		}
 	}
-	std::cout << "Course not found (ID: " << courseID << ")." << std::endl;
-	return nullptr;
+	throw std::out_of_range("Course not found (ID:" + std::to_string(courseID) + ").");
 }
 
 void Department::enroll(Student* s, int courseID)
