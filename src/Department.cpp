@@ -57,7 +57,7 @@ User* Department::login(const std::string& user, const std::string& pass)
 		}
 	}
 	std::cout << "Invalid username or password." << std::endl;
-	return nullptr;
+	return throw std::out_of_range("Course not found (ID:" + std::to_string(courseID) + ").");
 }
 
 Course* Department::findCourse(int courseID)
@@ -103,7 +103,7 @@ int Department::totalCredits(int studentID) const
 		if (c == nullptr) {
 			continue;
 		}
-		if (c->hasStudent(studentID)) {
+		if (c->isEnrolled(studentID)) {
 			sum += c->getCredits();
 		}
 	}
@@ -114,11 +114,6 @@ int Department::totalCredits(int studentID) const
 const std::string& Department::getName() const
 {
 	return name;
-}
-
-const std::vector<User*>& Department::getUsers() const
-{
-	return users;
 }
 
 const std::vector<Course*>& Department::getCourses() const
