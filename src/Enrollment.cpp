@@ -38,6 +38,16 @@ void Enrollment::setScore(int index, double score)
 	scores[idx] = score;
 }
 
+// Initializes the scores vector with default 0.0 entries for each assessment.
+void Enrollment::initScores(int count)
+{
+	if (count < 0) {
+		throw std::invalid_argument("Assessment count cannot be negative.");
+	}
+
+	scores.assign(static_cast<std::size_t>(count), 0.0);
+}
+
 double Enrollment::calculateAverage(const std::vector<Assessment*>& assessments)
 {
 	double total = 0.0;

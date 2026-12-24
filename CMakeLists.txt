@@ -10,7 +10,7 @@ endif()
 
 file(GLOB SOURCES CONFIGURE_DEPENDS src/*.cpp)
 
-add_executable(app main.cpp ${SOURCES})
+add_executable(app main.cpp ${SOURCES} "src/Department.cpp")
 target_include_directories(app PRIVATE src)
 
 file(GLOB TESTS CONFIGURE_DEPENDS tests/*.cpp)
