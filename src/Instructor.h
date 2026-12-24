@@ -20,8 +20,8 @@ private:
 public:
     
     Instructor(int id, const std::string& n, const std::string& un, const std::string& pw, const std::string& t);
-    const std::string& getTitle() const{}
-    std::string getRole() const override{}
+    const std::string& getTitle() const;
+    std::string getRole() const override;
     void showMenu(Department& dept) override;
     void printProperties() const override;
 
