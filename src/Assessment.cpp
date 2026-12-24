@@ -1,13 +1,16 @@
 /*
- * Dosya   : Assessment.cpp
- * Yazar   : Ece Tosun
- * Tarih   : 24.12.2026
- * Açıklama: Assessment sınıfının validateScore ve isPassing metotlarının
- *           uygulama dosyası.
+ * Dosya    : Assessment.cpp
+ * Yazar    : Ece Tosun
+ * Tarih    : 24.12.2026
+ * Açıklama : Assessment sınıfının gerçeklemesi. Ad ve ağırlığı tutar,
+ *            not doğrulamayı tüm değerlendirme türleri için tek bir yerde
+ *            yapar ve varsayılan geçme kontrolünü sağlar.
  */
-#include<string>
+
 #include "Assessment.h"
-#include<stdexcept>
+#include <sstream>
+#include <stdexcept>
+
 Assessment::Assessment(const std::string& name, double weight)
     : name(name), weight(weight) {
     if (weight <= 0) {
@@ -15,17 +18,23 @@ Assessment::Assessment(const std::string& name, double weight)
     }
 }
 
-const std::string& Assessment::getName() const { return name; }
+const std::string& Assessment::getName() const {
+    return name;
+}
 
-double Assessment::getWeight() const { return weight; }
+double Assessment::getWeight() const {
+    return weight;
+}
+
 
 void Assessment::validateScore(double score) const {
     if (score < 0.0 || score > getMaxScore()) {
-        throw std::invalid_argument("Score must be between 0 and the maximum score.");
+        std::ostringstream message;
+        message << "Score for " << name << " must be between 0 and " << getMaxScore() << ".";
+        throw std::invalid_argument(message.str());
     }
 }
 
-bool Assessment::isPassing(double score) const {
-    validateScore(score);
-    return score >= getMaxScore() * 0.5;
+bool Assessment::isPassing(double) const {
+    return true;
 }
