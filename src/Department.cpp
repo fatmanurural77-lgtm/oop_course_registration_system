@@ -50,7 +50,7 @@ User* Department::login(const std::string& user, const std::string& pass)
 {
 	// Returns the user whose username and password match; throws if none does.
 	for (User* u : users) {
-		if (u != nullptr && u->checkAccount(user, pass) {
+		if (u != nullptr && u->checkAccount(user, pass)) {
 			return u;
 		}
 	}
