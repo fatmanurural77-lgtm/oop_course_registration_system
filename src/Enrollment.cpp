@@ -2,11 +2,9 @@
  * File        : Enrollment.cpp
  * Author      : Esma Eylul Kayikci
  * Date        : 24.12.2026
- * Description : Implements the Enrollment class. This part contains the
- *				 constructor, the getters and the status helpers. The rule
- *				 methods (enrollment, assessments, score entry, grading)
- *				 are added once the Enrollment, Assessment and GradingPolicy
- *				 headers are available.
+ * Description : Implements the Enrollment class, which stores a student's
+ *               scores in a course, calculates the average and holds the
+ *               letter grade.
  */
 
 #include "Enrollment.h"
