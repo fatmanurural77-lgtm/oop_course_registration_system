@@ -51,44 +51,44 @@ static void checkThrows(Func fn, const std::string& testName) {
 
 int main() {
     // 1. Exam testleri
-    Exam midterm("Midterm", 0.4, 50.0);
+    Exam midterm("Midterm", 40.0, 50.0);
     check(midterm.getName() == "Midterm", "Exam::getName");
-    check(approxEqual(midterm.getWeight(), 0.4), "Exam::getWeight");
+    check(approxEqual(midterm.getWeight(), 40.0), "Exam::getWeight");
     check(approxEqual(midterm.getMaxScore(), 100.0), "Exam::getMaxScore");
     check(approxEqual(midterm.contribution(80.0), 32.0), "Exam::contribution(80)");
     check(midterm.isPassing(50.0), "Exam::isPassing(50) == true");
     check(!midterm.isPassing(49.9), "Exam::isPassing(49.9) == false");
 
-    checkThrows<std::out_of_range>([&]() { midterm.validateScore(-1.0); }, "Exam negatif puan");
-    checkThrows<std::out_of_range>([&]() { midterm.validateScore(101.0); }, "Exam 100 ustu puan");
+    checkThrows<std::invalid_argument>([&]() { midterm.validateScore(-1.0); }, "Exam negatif puan");
+    checkThrows<std::invalid_argument>([&]() { midterm.validateScore(101.0); }, "Exam 100 ustu puan");
     checkThrows<std::invalid_argument>([]() { Exam("Bad", 0.0, 50.0); }, "Exam weight == 0");
-    checkThrows<std::invalid_argument>([]() { Exam("Bad", -0.2, 50.0); }, "Exam negatif weight");
-    checkThrows<std::invalid_argument>([]() { Exam("Bad", 0.4, -5.0); }, "Exam negatif minScore");
-    checkThrows<std::invalid_argument>([]() { Exam("Bad", 0.4, 105.0); }, "Exam 100 ustu minScore");
+    checkThrows<std::invalid_argument>([]() { Exam("Bad", -20.0, 50.0); }, "Exam negatif weight");
+    checkThrows<std::invalid_argument>([]() { Exam("Bad", 40.0, -5.0); }, "Exam negatif minScore");
+    checkThrows<std::invalid_argument>([]() { Exam("Bad", 40.0, 105.0); }, "Exam 100 ustu minScore");
 
     // 2. Homework testleri
-    Homework hw("HW1", 0.2, 20.0);
+    Homework hw("HW1", 20.0, 20.0);
     check(hw.getName() == "HW1", "Homework::getName");
-    check(approxEqual(hw.getWeight(), 0.2), "Homework::getWeight");
+    check(approxEqual(hw.getWeight(), 20.0), "Homework::getWeight");
     check(approxEqual(hw.getMaxScore(), 20.0), "Homework::getMaxScore");
     check(approxEqual(hw.contribution(15.0), 15.0), "Homework::contribution(15/20)");
     check(hw.isPassing(0.0), "Homework::isPassing miras davranisi");
 
-    checkThrows<std::out_of_range>([&]() { hw.validateScore(21.0); }, "Homework maxScore ustu puan");
-    checkThrows<std::invalid_argument>([]() { Homework("Bad", 0.2, 0.0); }, "Homework maxScore == 0");
-    checkThrows<std::invalid_argument>([]() { Homework("Bad", 0.2, -10.0); }, "Homework negatif maxScore");
+    checkThrows<std::invalid_argument>([&]() { hw.validateScore(21.0); }, "Homework maxScore ustu puan");
+    checkThrows<std::invalid_argument>([]() { Homework("Bad", 20.0, 0.0); }, "Homework maxScore == 0");
+    checkThrows<std::invalid_argument>([]() { Homework("Bad", 20.0, -10.0); }, "Homework negatif maxScore");
 
     // 3. Project testleri
-    Project proj("Term Project", 0.4, 15.0);
+    Project proj("Term Project", 40.0, 15.0);
     check(proj.getName() == "Term Project", "Project::getName");
-    check(approxEqual(proj.getWeight(), 0.4), "Project::getWeight");
+    check(approxEqual(proj.getWeight(), 40.0), "Project::getWeight");
     check(approxEqual(proj.getMaxScore(), 115.0), "Project::getMaxScore(100 + bonus)");
     check(approxEqual(proj.contribution(100.0), 40.0), "Project::contribution(100)");
     check(approxEqual(proj.contribution(110.0), 44.0), "Project::contribution(110 bonuslu)");
     check(proj.isPassing(110.0), "Project::isPassing miras davranisi");
 
-    checkThrows<std::out_of_range>([&]() { proj.validateScore(116.0); }, "Project maxScore ustu puan");
-    checkThrows<std::invalid_argument>([]() { Project("Bad", 0.4, -5.0); }, "Project negatif bonusLimit");
+    checkThrows<std::invalid_argument>([&]() { proj.validateScore(116.0); }, "Project maxScore ustu puan");
+    checkThrows<std::invalid_argument>([]() { Project("Bad", 40.0, -5.0); }, "Project negatif bonusLimit");
 
     // 4. Polimorfizm ve sanal destructor testi
     std::vector<Assessment*> items = { &midterm, &hw, &proj };
