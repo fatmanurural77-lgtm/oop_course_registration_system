@@ -23,8 +23,10 @@ int main()
     Student* stu1 = new Student(1001, "Ali Kaya", "akaya", "12345", 6);
     Student* stu2 = new Student(1002, "Ayse Demir", "ademir", "54321", 30);
 
-    Course* c1 = new Course(101, "OOP I", 4, 30, inst, new LetterGrading());
-    Course* c2 = new Course(102, "Data Structures", 4, 30, inst, new LetterGrading());
+    Course* c1 = new Course(101, "OOP I", 4, 30, inst);
+    c1->setPolicy(new LetterGrading());
+    Course* c2 = new Course(102, "Data Structures", 4, 30, inst);
+    c2->setPolicy(new LetterGrading());
 
     // Null pointer checks for addUser and addCourse.
     bool threwNullUser = false;
@@ -55,15 +57,27 @@ int main()
     User* loggedIn = dept.login("akaya", "12345");
     assert(loggedIn == stu1);
 
-    User* failedLogin = dept.login("akaya", "wrong");
-    assert(failedLogin == nullptr);
+    bool loginFailed = false;
+    try {
+        dept.login("akaya", "wrong");
+    }
+    catch (const std::out_of_range&) {
+        loginFailed = true;
+    }
+    assert(loginFailed);
 
     // findCourse tests (existing and missing).
     Course* found = dept.findCourse(101);
     assert(found == c1);
 
-    Course* missing = dept.findCourse(999);
-    assert(missing == nullptr);
+    bool courseMissing = false;
+    try {
+        dept.findCourse(999);
+    }
+    catch (const std::out_of_range&) {
+        courseMissing = true;
+    }
+    assert(courseMissing);
 
     // Credit limit enforcement (stu1 maxCredits = 6).
     dept.enroll(stu1, 101);
@@ -79,16 +93,16 @@ int main()
     assert(threwCreditLimit);
     assert(dept.totalCredits(1001) == 4);
 
-    // Missing course enrollment should throw runtime_error.
+    // Missing course enrollment should throw out_of_range (from findCourse).
     bool threwMissingCourse = false;
     try {
         dept.enroll(stu2, 999);
     }
-    catch (const std::runtime_error&) {
+    catch (const std::out_of_range&) {
         threwMissingCourse = true;
     }
     assert(threwMissingCourse);
 
-    std::cout << "test_department passed." << std::endl;
+    std::cout << "Test_Department passed." << std::endl;
     return 0;
 }
