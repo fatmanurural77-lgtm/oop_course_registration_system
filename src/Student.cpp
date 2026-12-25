@@ -1,6 +1,15 @@
+/*
+ * Dosya   : Student.cpp
+ * Yazar   : Dilara Bas
+ * Tarih   : 20.12.2026
+ * Açıklama: User sınıfından türeyen Student sınıfının tanımı.
+-           Öğrencinin maksimum kredi sınırını tutar ve öğrenciye
+-           özgü rol, menü ve bilgi yazdırma metotlarını sağlar.
+ */
 #include <iostream>
 #include "Student.h"
 #include "User.h"
+#include "Enrollment.h"
 using namespace std;
 
     Student::Student(int id, const std::string& n, const std::string& un, const std::string& pw, int mc):
@@ -40,6 +49,7 @@ using namespace std;
             
             break;
         case 2:
+        
 
             break;
 
