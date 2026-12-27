@@ -41,6 +41,10 @@ using namespace std;
          switch (choice)
         {
         case 1:
+        for (int i=0; i<dept.courses.size(); i++) 
+            {
+                cout<<i+1<<". "<<dept.courses[i]<<endl;
+            }
             
             break;
         case 2:

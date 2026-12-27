@@ -10,6 +10,7 @@
 #include "Student.h"
 #include "User.h"
 #include "Enrollment.h"
+
 using namespace std;
 
     Student::Student(int id, const std::string& n, const std::string& un, const std::string& pw, int mc):
@@ -46,24 +47,47 @@ using namespace std;
         switch (choice)
         {
         case 1:
+            for (int i=0; i<dept.courses.size(); i++) 
+            {
+                cout<<i+1<<". "<<dept.courses[i]<<endl;
+            }
             
             break;
         case 2:
+
+          int id;
+          cout<<"Enter the id of the course: "<<endl; 
+          cin>>id;
         
+          dept.enroll(Student* s,id);
+
+
 
             break;
 
         case 3:
+        int num;
+        for (int i=0; i<dept.courses.size(); i++) 
+            {
+                cout<<i+1<<". "<<dept.courses[i]<<endl;
+            }
+            cout<<"enter the course id you wanted to drop:"<<endl;
+            cin>>num;
+
+            cout<<dept.courses[num-1]<<"is dropeed "<<endl;            
 
            break;
 
         case 4:
 
+        for (int i = 0; i <dept.courses.size(); i++)
+        {
+            cout<<"COURSE: "<<dept.courses[i]<<" GRADE: "<<
+        }
+        
         break;
 
-        
-
-        default:
+        default: cout<<"enter a number between 1-5 "<<endl;
             break;
         }
 
