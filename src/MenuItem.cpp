@@ -8,11 +8,11 @@
 #include "MenuItem.h"
 
 #include <stdexcept>
-#include <utility>
+
 
 // İşlemi olmayan bir seçenek anlamsız olduğundan boş işlem reddedilir.
 MenuItem::MenuItem(const std::string& label, std::function<void()> action)
-    : label(label), action(std::move(action)), exitItem(false)
+    :label(label), action(action), exitItem(false)
 {
     if (!this->action) {
         throw std::invalid_argument("A menu item must have an action.");

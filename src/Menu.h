@@ -21,25 +21,15 @@
 class Menu
 {
 private:
-    std::string title;              // Menünün başlığı (örneğin "Öğrenci Menüsü")
-    std::vector<MenuItem> items;    // Menüdeki seçenekler, gösterilme sırasıyla
+    std::string title;
+    std::vector<MenuItem> items;
 
 public:
-    explicit Menu(const std::string& title);
-
-    // Bir işlem çalıştıran seçenek ekler.
+    Menu(const std::string& title);
     void addItem(const std::string& label, std::function<void()> action);
-
-    // Menüden çıkış seçeneği ekler.
     void addExitItem(const std::string& label);
-
-    // Menüyü gösterir, çıkış seçeneği seçilene kadar seçimleri yürütür.
-    // Bir işlem exception fırlatırsa hata mesajı gösterilir ve menüye dönülür.
     void run() const;
 
-    // Kullanıcıdan T türünde bir değer okur. Geçersiz girişte (örneğin sayı
-    // yerine harf) uyarı verip tekrar sorar; böylece program sonsuz döngüye
-    // girmez. Template olduğu için gövdesi header'dadır.
     template <typename T>
     static T readValue(const std::string& prompt)
     {
