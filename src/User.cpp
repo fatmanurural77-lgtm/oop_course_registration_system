@@ -2,9 +2,9 @@
  * Dosya   : User.cpp
  * Yazar   : Dilara Bas
  * Tarih   : 20.12.2026
- * Açıklama: User sınıfından türeyen Student sınıfının tanımı.
--           Öğrencinin maksimum kredi sınırını tutar ve öğrenciye
--           özgü rol, menü ve bilgi yazdırma metotlarını sağlar.
+ * Açıklama: Soyut User sınıfının tanımı. Tüm kullanıcıların ortak
+ *           bilgilerini (ID, ad, kullanıcı adı, şifre) tutar ve giriş
+ *           kontrolünü yapar.
  */
 #include <iostream>
 #include "User.h"

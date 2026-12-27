@@ -1,5 +1,4 @@
 /*
-/*
 - Dosya   : Instructor.cpp
 - Yazar   : Dilara Bas
 - Tarih   : 20.12.2026
@@ -16,6 +15,12 @@
 #include "Course.h"
 #include "Assessment.h"
 #include "GradingPolicy.h"
+#include "Exam.h"
+#include "Homework.h"
+#include "Project.h"
+#include "LetterGrading.h"
+#include "PassFailGrading.h"
+
 
 using namespace std;
 
@@ -91,7 +96,47 @@ void Instructor::showMenu(Department& dept) {
                     cout << "You are not the instructor of this course.\n";
                     break;
                 }
-                cout << "Assessment creation requires concrete Assessment subclass constructor.\n";
+
+                int type = readInt("Type (1 = Exam, 2 = Homework, 3 = Project): ");
+                string name;
+                cout << "Name: ";
+                cin >> name;
+                double weight = 0.0;
+                cout << "Weight: ";
+                if (!(cin >> weight)) {
+                    clearInstructorCin();
+                    throw invalid_argument("Invalid weight.");
+                }
+                double extra = 0.0;
+                if (type == 1) {
+                    cout << "Minimum passing score (0 = none): ";
+                } else if (type == 2) {
+                    cout << "Maximum score: ";
+                } else if (type == 3) {
+                    cout << "Bonus limit: ";
+                } else {
+                    cout << "Invalid type.\n";
+                    break;
+                }
+                if (!(cin >> extra)) {
+                    clearInstructorCin();
+                    throw invalid_argument("Invalid number.");
+                }
+                Assessment* a = nullptr;
+                if (type == 1) {
+                    a = new Exam(name, weight, extra);
+                } else if (type == 2) {
+                    a = new Homework(name, weight, extra);
+                } else {
+                    a = new Project(name, weight, extra);
+                }
+                try {
+                    c->addAssessment(a);
+                } catch (const exception&) {
+                    delete a;
+                    throw;
+                }
+                cout << "Assessment added.\n";
                 break;
             }
             case 3: {
@@ -101,7 +146,24 @@ void Instructor::showMenu(Department& dept) {
                     cout << "You are not the instructor of this course.\n";
                     break;
                 }
-                cout << "Policy update requires concrete GradingPolicy subclass constructor.\n";
+
+                int type = readInt("Policy (1 = Letter grade, 2 = Pass/Fail): ");
+                GradingPolicy* p = nullptr;
+                if (type == 1) {
+                    p = new LetterGrading();
+                } else if (type == 2) {
+                    p = new PassFailGrading();
+                } else {
+                    cout << "Invalid policy.\n";
+                    break;
+                }
+                try {
+                    c->setPolicy(p);
+                } catch (const exception&) {
+                    delete p;
+                    throw;
+                }
+                cout << "Grading policy set.\n";
                 break;
             }
             case 4: {
