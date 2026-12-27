@@ -12,11 +12,15 @@
 #include <string>
 #include "User.h"
 class Department;
+class Course;
+
+
 
 class Instructor:public User
 {
 private:
     std::string title;
+    Course* chooseMyCourse(Department& dept);
 public:
     
     Instructor(int id, const std::string& n, const std::string& un, const std::string& pw, const std::string& t);

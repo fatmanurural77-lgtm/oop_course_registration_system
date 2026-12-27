@@ -110,6 +110,9 @@ int main() {
         std::cout << "\n1. Login\n0. Exit\nChoice: ";
         int mode = -1;
         if (!(std::cin >> mode)) {
+            if (std::cin.eof()) {
+                break;
+            }
             clearCin();
             std::cout << "Invalid choice.\n";
             continue;

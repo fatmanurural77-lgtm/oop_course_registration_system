@@ -1,13 +1,13 @@
 /*
-- Dosya   : Instructor.cpp
-- Yazar   : Dilara Bas
-- Tarih   : 20.12.2026
-- Açıklama: User sınıfından türeyen Instructor sınıfının tanımı.
--           Öğretim üyesinin unvanını tutar ve eğitmene özgü
--           rol, menü ve bilgi yazdırma metotlarını sağlar.
+ * Dosya   : Instructor.cpp
+ * Yazar   : Dilara Bas
+ * Tarih   : 20.12.2026
+ * Açıklama: User sınıfından türeyen Instructor sınıfının tanımı.
+ *           Öğretim üyesinin unvanını tutar ve eğitmene özgü
+ *           rol, menü ve bilgi yazdırma metotlarını sağlar.
+ *           Menü, Menu sınıfının bir nesnesi olarak kurulur.
  */
 #include <iostream>
-#include <limits>
 #include <stdexcept>
 #include <string>
 #include "Instructor.h"
@@ -20,26 +20,9 @@
 #include "Project.h"
 #include "LetterGrading.h"
 #include "PassFailGrading.h"
-
+#include "Menu.h"
 
 using namespace std;
-
-namespace {
-void clearInstructorCin() {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-}
-
-int readInt(const char* prompt) {
-    int val = 0;
-    cout << prompt;
-    if (!(cin >> val)) {
-        clearInstructorCin();
-        throw invalid_argument("Invalid integer input.");
-    }
-    return val;
-}
-} // namespace
 
 Instructor::Instructor(int id, const std::string& n, const std::string& un,
                        const std::string& pw, const std::string& t)
@@ -53,181 +36,112 @@ std::string Instructor::getRole() const {
     return "Instructor";
 }
 
-void Instructor::showMenu(Department& dept) {
-    int choice = 0;
-    while (choice != 8) {
-        cout << "\n=== Instructor Menu (" << getName() << ") ===\n"
-             << "1. Show my courses\n"
-             << "2. Add assessment\n"
-             << "3. Change grading policy\n"
-             << "4. Start note entry\n"
-             << "5. Enter note\n"
-             << "6. Finalize notes\n"
-             << "7. Show notes list\n"
-             << "8. Sign out\n"
-             << "Enter your choice: ";
+Course* Instructor::chooseMyCourse(Department& dept) {
+    int courseID = Menu::readValue<int>("Course ID: ");
+    Course* c = dept.findCourse(courseID);
+    if (c->getInstructor() != this) {
+        throw logic_error("You are not the instructor of this course.");
+    }
+    return c;
+}
 
-        if (!(cin >> choice)) {
-            clearInstructorCin();
-            cout << "Enter a number between 1-8.\n";
-            choice = 0;
-            continue;
+void Instructor::showMenu(Department& dept) {
+    Menu menu("=== Instructor Menu (" + getName() + ") ===");
+
+    menu.addItem("Show my courses", [this, &dept]() {
+        bool found = false;
+        for (const Course* c : dept.getCourses()) {
+            if (c->getInstructor() == this) {
+                c->printProperties();
+                found = true;
+            }
+        }
+        if (!found) {
+            cout << "No courses assigned to you.\n";
+        }
+    });
+
+    menu.addItem("Add assessment", [this, &dept]() {
+        Course* c = chooseMyCourse(dept);
+        int type = Menu::readValue<int>("Type (1 = Exam, 2 = Homework, 3 = Project): ");
+        if (type < 1 || type > 3) {
+            cout << "Invalid type.\n";
+            return;
+        }
+        string name = Menu::readValue<string>("Name: ");
+        double weight = Menu::readValue<double>("Weight: ");
+
+        Assessment* a = nullptr;
+        if (type == 1) {
+            double minScore = Menu::readValue<double>("Minimum passing score (0 = none): ");
+            a = new Exam(name, weight, minScore);
+        } else if (type == 2) {
+            double maxScore = Menu::readValue<double>("Maximum score: ");
+            a = new Homework(name, weight, maxScore);
+        } else {
+            double bonus = Menu::readValue<double>("Bonus limit: ");
+            a = new Project(name, weight, bonus);
         }
 
         try {
-            switch (choice) {
-            case 1: {
-                bool found = false;
-                for (const Course* c : dept.getCourses()) {
-                    if (c != nullptr && c->getInstructor() == this) {
-                        c->printProperties();
-                        found = true;
-                    }
-                }
-                if (!found) {
-                    cout << "No courses assigned to you.\n";
-                }
-                break;
-            }
-            case 2: {
-                int courseID = readInt("Course ID: ");
-                Course* c = dept.findCourse(courseID);
-                if (c->getInstructor() != this) {
-                    cout << "You are not the instructor of this course.\n";
-                    break;
-                }
-
-                int type = readInt("Type (1 = Exam, 2 = Homework, 3 = Project): ");
-                string name;
-                cout << "Name: ";
-                cin >> name;
-                double weight = 0.0;
-                cout << "Weight: ";
-                if (!(cin >> weight)) {
-                    clearInstructorCin();
-                    throw invalid_argument("Invalid weight.");
-                }
-                double extra = 0.0;
-                if (type == 1) {
-                    cout << "Minimum passing score (0 = none): ";
-                } else if (type == 2) {
-                    cout << "Maximum score: ";
-                } else if (type == 3) {
-                    cout << "Bonus limit: ";
-                } else {
-                    cout << "Invalid type.\n";
-                    break;
-                }
-                if (!(cin >> extra)) {
-                    clearInstructorCin();
-                    throw invalid_argument("Invalid number.");
-                }
-                Assessment* a = nullptr;
-                if (type == 1) {
-                    a = new Exam(name, weight, extra);
-                } else if (type == 2) {
-                    a = new Homework(name, weight, extra);
-                } else {
-                    a = new Project(name, weight, extra);
-                }
-                try {
-                    c->addAssessment(a);
-                } catch (const exception&) {
-                    delete a;
-                    throw;
-                }
-                cout << "Assessment added.\n";
-                break;
-            }
-            case 3: {
-                int courseID = readInt("Course ID: ");
-                Course* c = dept.findCourse(courseID);
-                if (c->getInstructor() != this) {
-                    cout << "You are not the instructor of this course.\n";
-                    break;
-                }
-
-                int type = readInt("Policy (1 = Letter grade, 2 = Pass/Fail): ");
-                GradingPolicy* p = nullptr;
-                if (type == 1) {
-                    p = new LetterGrading();
-                } else if (type == 2) {
-                    p = new PassFailGrading();
-                } else {
-                    cout << "Invalid policy.\n";
-                    break;
-                }
-                try {
-                    c->setPolicy(p);
-                } catch (const exception&) {
-                    delete p;
-                    throw;
-                }
-                cout << "Grading policy set.\n";
-                break;
-            }
-            case 4: {
-                int courseID = readInt("Course ID: ");
-                Course* c = dept.findCourse(courseID);
-                if (c->getInstructor() != this) {
-                    cout << "You are not the instructor of this course.\n";
-                    break;
-                }
-                c->startGrading();
-                cout << "Grading started.\n";
-                break;
-            }
-            case 5: {
-                int courseID = readInt("Course ID: ");
-                int studentID = readInt("Student ID: ");
-                int index = readInt("Assessment index (0-based): ");
-                double score = 0.0;
-                cout << "Score: ";
-                if (!(cin >> score)) {
-                    clearInstructorCin();
-                    throw invalid_argument("Invalid score.");
-                }
-                Course* c = dept.findCourse(courseID);
-                if (c->getInstructor() != this) {
-                    cout << "You are not the instructor of this course.\n";
-                    break;
-                }
-                c->enterScore(studentID, index, score);
-                cout << "Score saved.\n";
-                break;
-            }
-            case 6: {
-                int courseID = readInt("Course ID: ");
-                Course* c = dept.findCourse(courseID);
-                if (c->getInstructor() != this) {
-                    cout << "You are not the instructor of this course.\n";
-                    break;
-                }
-                c->finalizeGrades();
-                cout << "Grades finalized.\n";
-                break;
-            }
-            case 7: {
-                int courseID = readInt("Course ID: ");
-                Course* c = dept.findCourse(courseID);
-                if (c->getInstructor() != this) {
-                    cout << "You are not the instructor of this course.\n";
-                    break;
-                }
-                c->printGradeList();
-                break;
-            }
-            case 8:
-                cout << "Signing out...\n";
-                break;
-            default:
-                cout << "Enter a number between 1-8.\n";
-                break;
-            }
-        } catch (const exception& ex) {
-            cout << "Error: " << ex.what() << "\n";
+            c->addAssessment(a);
+        } catch (const exception&) {
+            delete a;
+            throw;
         }
-    }
+        cout << "Assessment added.\n";
+    });
+
+    menu.addItem("Change grading policy", [this, &dept]() {
+        Course* c = chooseMyCourse(dept);
+        int type = Menu::readValue<int>("Policy (1 = Letter grade, 2 = Pass/Fail): ");
+        GradingPolicy* p = nullptr;
+        if (type == 1) {
+            p = new LetterGrading();
+        } else if (type == 2) {
+            p = new PassFailGrading();
+        } else {
+            cout << "Invalid policy.\n";
+            return;
+        }
+
+        try {
+            c->setPolicy(p);
+        } catch (const exception&) {
+            delete p;
+            throw;
+        }
+        cout << "Grading policy set.\n";
+    });
+
+    menu.addItem("Start score entry", [this, &dept]() {
+        Course* c = chooseMyCourse(dept);
+        c->startGrading();
+        cout << "Score entry started.\n";
+    });
+
+    menu.addItem("Enter score", [this, &dept]() {
+        Course* c = chooseMyCourse(dept);
+        int studentID = Menu::readValue<int>("Student ID: ");
+        int index = Menu::readValue<int>("Assessment number (0 = first): ");
+        double score = Menu::readValue<double>("Score: ");
+        c->enterScore(studentID, index, score);
+        cout << "Score saved.\n";
+    });
+
+    menu.addItem("Finalize grades", [this, &dept]() {
+        Course* c = chooseMyCourse(dept);
+        c->finalizeGrades();
+        cout << "Grades finalized.\n";
+    });
+
+    menu.addItem("Show grade list", [this, &dept]() {
+        Course* c = chooseMyCourse(dept);
+        c->printGradeList();
+    });
+
+    menu.addExitItem("Sign out");
+    menu.run();
 }
 
 void Instructor::printProperties() const {

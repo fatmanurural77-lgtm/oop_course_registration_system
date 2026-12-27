@@ -1,28 +1,21 @@
 /*
-- Dosya   : Student.cpp
-- Yazar   : Dilara Bas
-- Tarih   : 20.12.2026
-- Açıklama: User sınıfından türeyen Student sınıfının tanımı.
--           Öğrencinin maksimum kredi sınırını tutar ve öğrenciye
--           özgü rol, menü ve bilgi yazdırma metotlarını sağlar.
+ * Dosya   : Student.cpp
+ * Yazar   : Dilara Bas
+ * Tarih   : 20.12.2026
+ * Açıklama: User sınıfından türeyen Student sınıfının tanımı.
+ *           Öğrencinin maksimum kredi sınırını tutar ve öğrenciye
+ *           özgü rol, menü ve bilgi yazdırma metotlarını sağlar.
+ *           Menü, Menu sınıfının bir nesnesi olarak kurulur.
  */
 #include <iostream>
-#include <limits>
 #include <stdexcept>
 #include "Student.h"
-#include "User.h"
 #include "Enrollment.h"
 #include "Department.h"
 #include "Course.h"
+#include "Menu.h"
 
 using namespace std;
-
-namespace {
-void clearStudentCin() {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-}
-} // namespace
 
 Student::Student(int id, const std::string& n, const std::string& un, const std::string& pw, int mc)
     : User(id, n, un, pw), maxCredits(mc) {
@@ -40,107 +33,57 @@ std::string Student::getRole() const {
 }
 
 void Student::showMenu(Department& dept) {
-    int choice = 0;
-    while (choice != 5) {
-        cout << "\n--- Student Menu ---\n";
-        cout << "1. list courses\n";
-        cout << "2. enroll in the course\n";
-        cout << "3. drop the course\n";
-        cout << "4. show courses and grades\n";
-        cout << "5. sign out\n";
-        cout << "your choice: ";
+    Menu menu("--- Student Menu (" + getName() + ") ---");
 
-        if (!(cin >> choice)) {
-            clearStudentCin();
-            cout << "enter a number between 1-5\n";
-            choice = 0;
-            continue;
+    menu.addItem("List courses", [&dept]() {
+        if (dept.getCourses().empty()) {
+            cout << "No courses available.\n";
+            return;
         }
+        for (const Course* c : dept.getCourses()) {
+            c->printProperties();
+        }
+    });
 
-        switch (choice) {
-        case 1: {
-            const auto& courses = dept.getCourses();
-            if (courses.empty()) {
-                cout << "No courses available.\n";
-                break;
+    menu.addItem("Enroll in a course", [this, &dept]() {
+        int courseID = Menu::readValue<int>("Enter course ID: ");
+        dept.enroll(this, courseID);
+        cout << "Enrolled successfully.\n";
+    });
+
+    menu.addItem("Drop a course", [this, &dept]() {
+        int courseID = Menu::readValue<int>("Enter course ID to drop: ");
+        Course* c = dept.findCourse(courseID);
+        c->drop(getID());
+        cout << "Dropped course successfully.\n";
+    });
+
+    menu.addItem("Show my courses and grades", [this, &dept]() {
+        cout << "Total credits: " << dept.totalCredits(getID()) << " / " << maxCredits << "\n";
+        bool any = false;
+        for (const Course* c : dept.getCourses()) {
+            const Enrollment* e = c->findEnrollment(getID());
+            if (e == nullptr) {
+                continue;
             }
-            for (const Course* c : courses) {
-                if (c != nullptr) {
-                    c->printProperties();
-                }
+            any = true;
+            c->printProperties();
+            if (c->getStatus() == CourseStatus::Finalized) {
+                cout << "   Average: " << e->getAverage() << " | Grade: " << e->getLetterGrade() << "\n";
+            } else {
+                cout << "   Grades are not finalized yet.\n";
             }
-            break;
         }
-        case 2: {
-            int courseID = 0;
-            cout << "Enter course ID: ";
-            if (!(cin >> courseID)) {
-                clearStudentCin();
-                cout << "Invalid course ID.\n";
-                break;
-            }
-            try {
-                dept.enroll(this, courseID);
-                cout << "Enrolled successfully.\n";
-            } catch (const exception& ex) {
-                cout << "Error: " << ex.what() << "\n";
-            }
-            break;
+        if (!any) {
+            cout << "You are not enrolled in any course.\n";
         }
-        case 3: {
-            int courseID = 0;
-            cout << "Enter course ID to drop: ";
-            if (!(cin >> courseID)) {
-                clearStudentCin();
-                cout << "Invalid course ID.\n";
-                break;
-            }
-            try {
-                Course* c = dept.findCourse(courseID);
-                c->drop(getID());
-                cout << "Dropped course successfully.\n";
-            } catch (const exception& ex) {
-                cout << "Error: " << ex.what() << "\n";
-            }
-            break;
-        }
-        case 4: {
-            const auto& courses = dept.getCourses();
-            cout << "Total credits: " << dept.totalCredits(getID())
-                 << " / " << maxCredits << "\n";
-            bool any = false;
-            for (const Course* c : courses) {
-                if (c != nullptr && c->isEnrolled(getID())) {
-                    any = true;
-                    c->printProperties();
-                    if (const Enrollment* e = c->findEnrollment(getID())) {
-                        if (c->getStatus() == CourseStatus::Finalized) {
-                            cout << "   Average: " << e->getAverage()
-                                 << " | Grade: " << e->getLetterGrade() << "\n";
-                        } else {
-                            cout << "   Status: " << c->statusToString()
-                                 << " (grades not finalized yet)\n";
-                        }
-                    }
-                }
-            }
-            if (!any) {
-                cout << "You are not enrolled in any course.\n";
-            }
-            break;
-        }
-        case 5:
-            cout << "Signing out...\n";
-            break;
-        default:
-            cout << "enter a number between 1-5\n";
-            break;
-        }
-    }
+    });
+
+    menu.addExitItem("Sign out");
+    menu.run();
 }
 
 void Student::printProperties() const {
     cout << "Name: " << getName() << endl;
     cout << "Userid: " << getID() << " (" << getRole() << ")" << endl;
 }
-   
