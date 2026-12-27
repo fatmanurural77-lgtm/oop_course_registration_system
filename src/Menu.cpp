@@ -8,7 +8,7 @@
 #include "Menu.h"
 
 #include <exception>
-#include <utility>
+
 
 Menu::Menu(const std::string& title)
     : title(title)
@@ -17,7 +17,7 @@ Menu::Menu(const std::string& title)
 
 void Menu::addItem(const std::string& label, std::function<void()> action)
 {
-    items.emplace_back(label, std::move(action));
+    items.push_back(MenuItem(label, action));
 }
 
 void Menu::addExitItem(const std::string& label)
